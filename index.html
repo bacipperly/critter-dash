@@ -196,21 +196,21 @@ function drawSprite(c, s, x, y, sc = 1) { c.drawImage(s.cv, x - s.w * sc / 2, y 
 
 // ---------------------------------------------------------- characters
 const CHARS = [
-  { id: 'sparky',  name: 'Sparky',  col: '#ffd93b', speed: 335, jump: 1,    accel: 9,  trait: 'Super speedy!' },
-  { id: 'splash',  name: 'Splash',  col: '#5cc0ff', speed: 318, jump: 1,    accel: 9,  swim: true,  trait: 'Swims right through water' },
-  { id: 'sprout',  name: 'Sprout',  col: '#3fbfa0', speed: 318, jump: 1,    accel: 16, trait: 'Super quick start' },
-  { id: 'ember',   name: 'Ember',   col: '#ff8a2b', speed: 322, jump: 1,    accel: 9,  throwFar: true, trait: 'Throws extra far' },
-  { id: 'planny',  name: 'Planny',  col: '#e2453c', speed: 318, jump: 1,    accel: 9,  tough: true, trait: 'Shakes off hits fast' },
-  { id: 'snoozy',  name: 'Snoozy',  col: '#3d6cc0', speed: 220, jump: 1.75, accel: 7,  trait: 'Slow, but jumps SO high' },
-  { id: 'fluff',   name: 'Fluff',   col: '#a8703f', speed: 322, jump: 1.25, accel: 9,  trait: 'Bouncy jumper' },
-  { id: 'puff',    name: 'Puff',    col: '#ff9fd0', speed: 315, jump: 1.15, accel: 9,  floaty: true, trait: 'Floaty, floaty jumps' },
-  { id: 'penguin', name: 'Penguin', col: '#2b3a6b', speed: 318, jump: 1,    accel: 9,  slide: true, trait: 'Slides fast on water' },
-  { id: 'wiggles', name: 'Wiggles', col: '#86d14a', speed: 318, jump: 1,    accel: 9,  lucky: true, trait: 'Gets 2 throws per box' },
-  { id: 'chomper', name: 'Chomper', col: '#6f9fc8', speed: 320, jump: 1,    accel: 9,  shark: true, trait: 'Zooms through water' },
-  { id: 'ducky',   name: 'Ducky',   col: '#ffe680', speed: 316, jump: 1,    accel: 9,  confuse: true, trait: 'Makes racers extra dizzy' },
-  { id: 'swirly',  name: 'Swirly',  col: '#ffd6e7', speed: 316, jump: 1.1,  accel: 9,  magnet: true, trait: 'Grabs boxes from far away' },
-  { id: 'eggies',  name: 'Eggies',  col: '#fff1d6', speed: 316, jump: 1,    accel: 9,  triple: true, trait: 'Throws 3 at once' },
-  { id: 'leafy',   name: 'Leafy',   col: '#5fcf8a', speed: 320, jump: 1.1,  accel: 10, grassy: true, trait: 'Fast on the grass' },
+  { id: 'sparky',  name: 'Sparky',  col: '#ffd93b', speed: 335, jump: 1,    accel: 9,  trait: 'Great all-around racer' },
+  { id: 'splash',  name: 'Splash',  col: '#5cc0ff', speed: 335, jump: 1,    accel: 9,  swim: true,  trait: 'Swims right through water' },
+  { id: 'sprout',  name: 'Sprout',  col: '#3fbfa0', speed: 335, jump: 1,    accel: 16, trait: 'Super quick start' },
+  { id: 'ember',   name: 'Ember',   col: '#ff8a2b', speed: 335, jump: 1,    accel: 9,  throwFar: true, trait: 'Throws extra far' },
+  { id: 'planny',  name: 'Planny',  col: '#e2453c', speed: 335, jump: 1,    accel: 9,  tough: true, trait: 'Shakes off hits fast' },
+  { id: 'chirp',   name: 'Chirp',   col: '#ff9a4a', speed: 335, jump: 1.5,  accel: 9,  trait: 'Jumps SO high' },
+  { id: 'frosty',  name: 'Frosty',  col: '#eef6ff', speed: 335, jump: 1.25, accel: 9,  trait: 'Bouncy jumper' },
+  { id: 'puff',    name: 'Puff',    col: '#ff9fd0', speed: 335, jump: 1.15, accel: 9,  floaty: true, trait: 'Floaty, floaty jumps' },
+  { id: 'penguin', name: 'Penguin', col: '#2b3a6b', speed: 335, jump: 1,    accel: 9,  slide: true, trait: 'Slides fast on water' },
+  { id: 'wiggles', name: 'Wiggles', col: '#86d14a', speed: 335, jump: 1,    accel: 9,  lucky: true, trait: 'Gets 2 throws per box' },
+  { id: 'chomper', name: 'Chomper', col: '#6f9fc8', speed: 335, jump: 1,    accel: 9,  shark: true, trait: 'Zooms through water' },
+  { id: 'growler', name: 'Growler', col: '#3c3c4c', speed: 335, jump: 1,    accel: 9,  confuse: true, trait: 'Makes racers extra dizzy' },
+  { id: 'swirly',  name: 'Swirly',  col: '#ffd6e7', speed: 335, jump: 1.1,  accel: 9,  magnet: true, trait: 'Grabs boxes from far away' },
+  { id: 'eggies',  name: 'Eggies',  col: '#fff1d6', speed: 335, jump: 1,    accel: 9,  triple: true, trait: 'Throws 3 at once' },
+  { id: 'leafy',   name: 'Leafy',   col: '#5fcf8a', speed: 335, jump: 1.1,  accel: 9,  grassy: true, trait: 'Fast on the grass' },
 ];
 const charById = id => CHARS.find(c => c.id === id) || CHARS[0];
 
@@ -256,11 +256,13 @@ function drawCritter(c, ch, r) {
   } else if (id === 'planny') {
     const leaves = [[-1.0, '#4fb83a'], [-0.5, '#6cd14e'], [0, '#3fa82e'], [0.5, '#6cd14e'], [1.0, '#4fb83a']];
     for (const [a, cl] of leaves) ER(Math.sin(a) * r * 0.62, -r * 0.62 - Math.cos(a) * r * 0.55, r * 0.26, r * 0.58, a, cl);
-  } else if (id === 'snoozy') {
-    E(-r * 0.62, -r * 0.72, r * 0.24, r * 0.24, col);
-    E(r * 0.62, -r * 0.72, r * 0.24, r * 0.24, col);
-  } else if (id === 'fluff') {
-    catEars(col, '#f2c9a0');
+  } else if (id === 'chirp') {
+    for (const [a, cl] of [[-0.45, '#ffd23f'], [0, '#ffb52b'], [0.45, '#ffd23f']]) ER(Math.sin(a) * r * 0.45, -r * 0.82 - Math.cos(a) * r * 0.32, r * 0.17, r * 0.42, a, cl);
+    ER(-r * 0.98, r * 0.3, r * 0.2, r * 0.4, 0.45, '#ffd23f');
+    ER(r * 0.98, r * 0.3, r * 0.2, r * 0.4, -0.45, '#ffd23f');
+  } else if (id === 'frosty') {
+    for (let i = -3; i <= 3; i++) { const a = i * 0.36; ER(Math.sin(a) * r * 1.2, r * 0.2 - Math.cos(a) * r * 1.0, r * 0.26, r * 0.62, a, i % 2 ? '#cfe8ff' : '#f6fbff'); }
+    catEars(col, '#a9d4ff');
   } else if (id === 'puff') {
     catEars(col, '#ffd1ea');
   } else if (id === 'penguin') {
@@ -270,10 +272,11 @@ function drawCritter(c, ch, r) {
     P([[-r * 0.3, -r * 0.78], [r * 0.12, -r * 1.48], [r * 0.42, -r * 0.72]], '#4f7fab');
     ER(-r * 0.98, r * 0.3, r * 0.2, r * 0.42, 0.6, '#4f7fab');
     ER(r * 0.98, r * 0.3, r * 0.2, r * 0.42, -0.6, '#4f7fab');
-  } else if (id === 'ducky') {
-    ER(-r * 0.96, r * 0.3, r * 0.22, r * 0.4, 0.4, '#ffd84d');
-    ER(r * 0.96, r * 0.3, r * 0.22, r * 0.4, -0.4, '#ffd84d');
-    scribLine(c, [[0, -r * 0.88], [-r * 0.05, -r * 1.2], [r * 0.18, -r * 1.3], [r * 0.2, -r * 1.12]], R, r * 0.08);
+  } else if (id === 'growler') {
+    for (const s of [-1, 1]) {
+      P([[s * r * 0.22, -r * 0.8], [s * r * 0.4, -r * 1.45], [s * r * 0.85, -r * 1.62], [s * r * 0.62, -r * 1.3], [s * r * 0.55, -r * 0.78]], '#e6dfd0');
+      P([[s * r * 0.9, -r * 0.25], [s * r * 1.02, -r * 0.92], [s * r * 0.45, -r * 0.7]], col);
+    }
   } else if (id === 'swirly') {
     E(0, -r * 0.95, r * 0.42, r * 0.3, '#fff6ee');
     E(0, -r * 1.25, r * 0.22, r * 0.24, '#ff4f6a');
@@ -320,10 +323,11 @@ function drawCritter(c, ch, r) {
     c.strokeStyle = INK; c.lineWidth = r * 0.04; c.lineCap = 'round';
     for (const s of [-1, 1]) for (const k of [-1, 1]) { c.beginPath(); c.moveTo(s * r * 0.55, r * 0.22 + k * r * 0.06); c.lineTo(s * r * 0.92, r * 0.18 + k * r * 0.14); c.stroke(); }
   }
-  if (id === 'snoozy') E(0, r * 0.48, r * 0.6, r * 0.38, '#f3e6c8', { lw: 0 });
-  if (id === 'fluff') {
-    for (let i = -3; i <= 3; i++) E(i * r * 0.26, r * 0.86 - Math.abs(i) * r * 0.07, r * 0.2, r * 0.2, '#f6e6c6', { lw: base.lw * 0.7 });
+  if (id === 'chirp') E(0, r * 0.55, r * 0.6, r * 0.32, '#ffd98a', { lw: 0 });
+  if (id === 'frosty') {
+    for (const k of [-0.42, 0, 0.42]) E(r * k, -r * 0.72 + Math.abs(k) * r * 0.12, r * 0.24, r * 0.22, '#d6ecff', { lw: base.lw * 0.7 });
   }
+  if (id === 'growler') E(0, r * 0.42, r * 0.6, r * 0.4, '#ff8a3d', { lw: 0 });
   if (id === 'puff') {
     const tuft = P([[-r * 0.2, -r * 0.82], [r * 0.05, -r * 1.2], [r * 0.32, -r * 1.05], [r * 0.18, -r * 0.82]], col);
     scribLine(c, [[r * 0.05, -r * 0.95], [r * 0.15, -r * 1.05], [r * 0.1, -r * 0.92]], R, r * 0.05);
@@ -342,14 +346,10 @@ function drawCritter(c, ch, r) {
   c.fillStyle = 'rgba(255,120,150,0.45)';
   if (id !== 'penguin') { const bx = id === 'eggies' ? r * 0.42 : r * 0.6; c.beginPath(); c.ellipse(-bx, fy + r * 0.2, r * 0.13, r * 0.08, 0, 0, TAU); c.ellipse(bx, fy + r * 0.2, r * 0.13, r * 0.08, 0, 0, TAU); c.fill(); }
   c.lineCap = 'round';
-  if (id === 'snoozy') {
-    c.strokeStyle = INK; c.lineWidth = r * 0.07;
-    for (const s of [-1, 1]) { c.beginPath(); c.arc(s * ex, fy - r * 0.06, r * 0.13, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); }
-    c.font = 'bold ' + Math.round(r * 0.35) + 'px ' + FONT; c.fillStyle = INK; c.fillText('z', r * 0.62, -r * 0.62);
-  } else {
+  {
     for (const s of [-1, 1]) {
-      if (id === 'planny') {
-        c.fillStyle = '#3b7bff'; c.beginPath(); c.ellipse(s * ex, fy - r * 0.05, r * 0.15, r * 0.18, 0, 0, TAU); c.fill();
+      if (id === 'planny' || id === 'growler') {
+        c.fillStyle = id === 'growler' ? '#ff4a2b' : '#3b7bff'; c.beginPath(); c.ellipse(s * ex, fy - r * 0.05, r * 0.15, r * 0.18, 0, 0, TAU); c.fill();
         c.strokeStyle = INK; c.lineWidth = r * 0.05; c.stroke();
         c.fillStyle = INK; c.beginPath(); c.ellipse(s * ex, fy - r * 0.03, r * 0.07, r * 0.09, 0, 0, TAU); c.fill();
       } else {
@@ -368,10 +368,11 @@ function drawCritter(c, ch, r) {
     c.lineWidth = r * 0.035; c.beginPath();
     for (let k = 0; k <= 6; k++) { const x = -r * 0.32 + k * r * 0.107, y = fy + r * (k % 2 ? 0.25 : 0.15); k ? c.lineTo(x, y) : c.moveTo(x, y); }
     c.stroke();
-  } else if (id === 'ducky') {
-    c.save(); E(0, fy + r * 0.22, r * 0.36, r * 0.17, '#ff9d2b', { lw: r * 0.055 }); c.restore();
-    c.strokeStyle = INK; c.lineWidth = r * 0.04; c.beginPath(); c.moveTo(-r * 0.25, fy + r * 0.23); c.lineTo(r * 0.25, fy + r * 0.23); c.stroke();
-  } else if (id === 'penguin') {
+  } else if (id === 'growler') {
+    c.beginPath(); c.arc(0, fy + r * 0.22, r * 0.2, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke();
+    c.fillStyle = '#ffffff'; c.lineWidth = r * 0.035;
+    for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * r * 0.17, fy + r * 0.27); c.lineTo(s * r * 0.08, fy + r * 0.3); c.lineTo(s * r * 0.13, fy + r * 0.44); c.closePath(); c.fill(); c.stroke(); }
+  } else if (id === 'penguin' || id === 'chirp') {
     c.beginPath(); c.moveTo(-r * 0.14, r * 0.16); c.lineTo(r * 0.14, r * 0.16); c.lineTo(0, r * 0.34); c.closePath();
     c.fillStyle = '#ff9d2b'; c.fill(); c.lineWidth = r * 0.05; c.stroke();
   } else {
