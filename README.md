@@ -8,7 +8,7 @@ Designed by a young game designer, built with Dad.
 
 ## How to play
 
-1. **Pick your critter.** You start with Sparky. The other nine are hiding in Wish Balls.
+1. **Pick your critter.** You start with Sparky. The other fourteen are hiding in Wish Balls.
 2. **Pick a place:** the Maze, the Race Track, or Rocks & Water.
 3. **Race!** Grab **?** mystery boxes to get a water balloon, a bouncy ball or a pie, then throw it at the other racers to make them wobble.
 4. **Collect points** and open a Wish Ball every 200 points. You pick which ball to open.
@@ -42,8 +42,11 @@ Points and critters are saved on the device, even after closing the game. Fallin
 | Puff | Floaty jumps |
 | Penguin | Slides fast on water |
 | Wiggles | Gets 2 throws per box |
-
-The empty third column on the critter screen is saved for new critters later.
+| Chomper | Zooms through water |
+| Ducky | Makes racers extra dizzy |
+| Swirly | Grabs boxes from far away |
+| Eggies | Throws 3 at once |
+| Leafy | Fast on the grass |
 
 ## Controls
 
