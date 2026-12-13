@@ -41,7 +41,7 @@ Every critter has the same top speed. Each one has its own special trick.
 | Planny | Shakes off hits fast |
 | Chirp | Jumps SO high |
 | Frosty | Bouncy jumper |
-| Sandy | Throws 3 sand balls |
+| Zigzag | Throws 3 at once |
 | Penguin | Slides fast on water |
 | Wiggles | Gets 2 throws per box |
 | Chomper | Zooms through water |
