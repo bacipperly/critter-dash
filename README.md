@@ -41,13 +41,13 @@ Every critter has the same top speed. Each one has its own special trick.
 | Planny | Shakes off hits fast |
 | Chirp | Jumps SO high |
 | Frosty | Bouncy jumper |
-| Puff | Floaty jumps |
+| Sandy | Throws 3 sand balls |
 | Penguin | Slides fast on water |
 | Wiggles | Gets 2 throws per box |
 | Chomper | Zooms through water |
 | Growler | Makes racers extra dizzy |
-| Swirly | Grabs boxes from far away |
-| Eggies | Throws 3 at once |
+| Lilac | Mind power grabs boxes from far away |
+| Ironwing | Glides on big wings |
 | Leafy | Fast on the grass |
 
 ## Controls

@@ -203,13 +203,13 @@ const CHARS = [
   { id: 'planny',  name: 'Planny',  col: '#e2453c', speed: 335, jump: 1,    accel: 9,  tough: true, trait: 'Shakes off hits fast' },
   { id: 'chirp',   name: 'Chirp',   col: '#ff9a4a', speed: 335, jump: 1.5,  accel: 9,  trait: 'Jumps SO high' },
   { id: 'frosty',  name: 'Frosty',  col: '#eef6ff', speed: 335, jump: 1.25, accel: 9,  trait: 'Bouncy jumper' },
-  { id: 'puff',    name: 'Puff',    col: '#ff9fd0', speed: 335, jump: 1.15, accel: 9,  floaty: true, trait: 'Floaty, floaty jumps' },
+  { id: 'sandy',   name: 'Sandy',   col: '#e9c47c', speed: 335, jump: 1,    accel: 9,  triple: true, trait: 'Throws 3 sand balls' },
   { id: 'penguin', name: 'Penguin', col: '#2b3a6b', speed: 335, jump: 1,    accel: 9,  slide: true, trait: 'Slides fast on water' },
   { id: 'wiggles', name: 'Wiggles', col: '#86d14a', speed: 335, jump: 1,    accel: 9,  lucky: true, trait: 'Gets 2 throws per box' },
   { id: 'chomper', name: 'Chomper', col: '#6f9fc8', speed: 335, jump: 1,    accel: 9,  shark: true, trait: 'Zooms through water' },
   { id: 'growler', name: 'Growler', col: '#3c3c4c', speed: 335, jump: 1,    accel: 9,  confuse: true, trait: 'Makes racers extra dizzy' },
-  { id: 'swirly',  name: 'Swirly',  col: '#ffd6e7', speed: 335, jump: 1.1,  accel: 9,  magnet: true, trait: 'Grabs boxes from far away' },
-  { id: 'eggies',  name: 'Eggies',  col: '#fff1d6', speed: 335, jump: 1,    accel: 9,  triple: true, trait: 'Throws 3 at once' },
+  { id: 'lilac',   name: 'Lilac',   col: '#d9a6ea', speed: 335, jump: 1.1,  accel: 9,  magnet: true, trait: 'Mind power grabs boxes' },
+  { id: 'ironwing', name: 'Ironwing', col: '#34437a', speed: 335, jump: 1.15, accel: 9,  floaty: true, trait: 'Glides on big wings' },
   { id: 'leafy',   name: 'Leafy',   col: '#5fcf8a', speed: 335, jump: 1.1,  accel: 9,  grassy: true, trait: 'Fast on the grass' },
 ];
 const charById = id => CHARS.find(c => c.id === id) || CHARS[0];
@@ -263,8 +263,11 @@ function drawCritter(c, ch, r) {
   } else if (id === 'frosty') {
     for (let i = -3; i <= 3; i++) { const a = i * 0.36; ER(Math.sin(a) * r * 1.2, r * 0.2 - Math.cos(a) * r * 1.0, r * 0.26, r * 0.62, a, i % 2 ? '#cfe8ff' : '#f6fbff'); }
     catEars(col, '#a9d4ff');
-  } else if (id === 'puff') {
-    catEars(col, '#ffd1ea');
+  } else if (id === 'sandy') {
+    scribLine(c, [[r * 0.25, -r * 0.6], [r * 0.48, -r * 1.25]], R, r * 0.09, '#c2452f');
+    P([[r * 0.38, -r * 1.15], [r * 0.7, -r * 1.25], [r * 0.72, -r * 1.65], [r * 0.48, -r * 1.75], [r * 0.3, -r * 1.55]], '#ff5a4a');
+    P([[-r * 0.42, -r * 0.95], [r * 0.42, -r * 0.95], [r * 0.42, -r * 1.25], [r * 0.22, -r * 1.25], [r * 0.22, -r * 1.1], [r * 0.08, -r * 1.1], [r * 0.08, -r * 1.25], [-r * 0.08, -r * 1.25], [-r * 0.08, -r * 1.1], [-r * 0.22, -r * 1.1], [-r * 0.22, -r * 1.25], [-r * 0.42, -r * 1.25]], '#e0b56a');
+    P([[-r * 0.36, -r * 0.6], [r * 0.36, -r * 0.6], [r * 0.36, -r * 1], [-r * 0.36, -r * 1]], '#e9c47c');
   } else if (id === 'penguin') {
     ER(-r * 0.98, r * 0.25, r * 0.22, r * 0.5, 0.35, '#1c2647');
     ER(r * 0.98, r * 0.25, r * 0.22, r * 0.5, -0.35, '#1c2647');
@@ -277,21 +280,19 @@ function drawCritter(c, ch, r) {
       P([[s * r * 0.22, -r * 0.8], [s * r * 0.4, -r * 1.45], [s * r * 0.85, -r * 1.62], [s * r * 0.62, -r * 1.3], [s * r * 0.55, -r * 0.78]], '#e6dfd0');
       P([[s * r * 0.9, -r * 0.25], [s * r * 1.02, -r * 0.92], [s * r * 0.45, -r * 0.7]], col);
     }
-  } else if (id === 'swirly') {
-    E(0, -r * 0.95, r * 0.42, r * 0.3, '#fff6ee');
-    E(0, -r * 1.25, r * 0.22, r * 0.24, '#ff4f6a');
-    P([[-r * 0.14, -r * 1.42], [r * 0.14, -r * 1.42], [0, -r * 1.58]], '#4fb83a', { lw: base.lw * 0.7 });
-    E(0, -r * 0.62, r * 0.72, r * 0.42, '#ffd6e7');
-  } else if (id === 'eggies') {
+  } else if (id === 'lilac') {
+    ER(r * 1.05, r * 0.3, r * 0.16, r * 0.62, 0.5, col);
+    ER(r * 1.3, r * 0.55, r * 0.14, r * 0.55, 1.0, col);
+    P([[-r * 0.88, -r * 0.2], [-r * 1.05, -r * 1.3], [-r * 0.2, -r * 0.8]], col);
+    P([[r * 0.88, -r * 0.2], [r * 1.05, -r * 1.3], [r * 0.2, -r * 0.8]], col);
+    P([[-r * 0.75, -r * 0.42], [-r * 0.88, -r * 1.05], [-r * 0.42, -r * 0.78]], '#f6dcfb', { lw: 0, scribble: false });
+    P([[r * 0.75, -r * 0.42], [r * 0.88, -r * 1.05], [r * 0.42, -r * 0.78]], '#f6dcfb', { lw: 0, scribble: false });
+  } else if (id === 'ironwing') {
     for (const s of [-1, 1]) {
-      const bx = s * r * 0.7, by = -r * 0.62;
-      E(bx, by, r * 0.44, r * 0.56, '#fff1d6');
-      c.fillStyle = INK;
-      for (const k of [-1, 1]) { c.beginPath(); c.ellipse(bx + s * r * 0.06 + k * r * 0.13, by - r * 0.08, r * 0.055, r * 0.075, 0, 0, TAU); c.fill(); }
-      c.strokeStyle = INK; c.lineWidth = r * 0.05; c.lineCap = 'round';
-      c.beginPath(); c.arc(bx + s * r * 0.06, by + r * 0.02, r * 0.09, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke();
-      c.fillStyle = 'rgba(255,140,120,0.5)'; c.beginPath(); c.arc(bx + s * r * 0.28, by + r * 0.06, r * 0.06, 0, TAU); c.fill();
+      ER(s * r * 1.05, r * 0.05, r * 0.38, r * 0.8, s * 0.5, '#24305a');
+      ER(s * r * 1.15, r * 0.35, r * 0.18, r * 0.45, s * 0.6, '#8f9ac2');
     }
+    for (const a of [-0.35, 0, 0.35]) ER(Math.sin(a) * r * 0.4, -r * 0.88 - Math.cos(a) * r * 0.25, r * 0.13, r * 0.4, a, '#24305a');
   } else if (id === 'leafy') {
     catEars(col, '#d4f5c4');
     const leaf = (() => { c.save(); c.translate(r * 0.05, -r * 1.05); c.rotate(0.35); const pts = E(0, 0, r * 0.2, r * 0.42, '#3fa82e'); c.restore(); return pts; })();
@@ -305,11 +306,8 @@ function drawCritter(c, ch, r) {
     c.beginPath(); c.arc(-r * 0.44, -r * 1.3, r * 0.09, 0, TAU); c.arc(r * 0.44, -r * 1.3, r * 0.09, 0, TAU); c.fill();
   }
   // ---- head / body
-  if (id === 'swirly') {
-    E(0, r * 0.22, r, r * 0.75, '#fff6ee');
-    scribLine(c, [[-r * 0.7, r * 0.0], [-r * 0.2, r * 0.12], [r * 0.3, r * 0.0], [r * 0.75, r * 0.1]], R, r * 0.06, '#ff9fc4');
-  } else if (id === 'eggies') {
-    E(0, r * 0.22, r * 0.66, r * 0.8, '#fff1d6');
+  if (id === 'sandy') {
+    P([[-r * 1.05, r * 0.92], [-r * 0.85, -r * 0.35], [-r * 0.4, -r * 0.7], [r * 0.4, -r * 0.7], [r * 0.85, -r * 0.35], [r * 1.05, r * 0.92]], col);
   } else if (id === 'planny') {
     P([[-r * 0.92, -r * 0.5], [r * 0.92, -r * 0.5], [r * 0.68, r * 0.98], [-r * 0.68, r * 0.98]], '#e2453c');
     P([[-r * 1.05, -r * 0.78], [r * 1.05, -r * 0.78], [r * 1.0, -r * 0.38], [-r * 1.0, -r * 0.38]], '#f2766d');
@@ -328,10 +326,14 @@ function drawCritter(c, ch, r) {
     for (const k of [-0.42, 0, 0.42]) E(r * k, -r * 0.72 + Math.abs(k) * r * 0.12, r * 0.24, r * 0.22, '#d6ecff', { lw: base.lw * 0.7 });
   }
   if (id === 'growler') E(0, r * 0.42, r * 0.6, r * 0.4, '#ff8a3d', { lw: 0 });
-  if (id === 'puff') {
-    const tuft = P([[-r * 0.2, -r * 0.82], [r * 0.05, -r * 1.2], [r * 0.32, -r * 1.05], [r * 0.18, -r * 0.82]], col);
-    scribLine(c, [[r * 0.05, -r * 0.95], [r * 0.15, -r * 1.05], [r * 0.1, -r * 0.92]], R, r * 0.05);
-    void tuft;
+  if (id === 'lilac') {
+    c.fillStyle = '#ff2f5a'; c.beginPath(); c.ellipse(0, -r * 0.55, r * 0.11, r * 0.13, 0, 0, TAU); c.fill();
+    c.strokeStyle = INK; c.lineWidth = r * 0.04; c.stroke();
+  }
+  if (id === 'ironwing') E(0, r * 0.52, r * 0.55, r * 0.35, '#a9b3d6', { lw: 0 });
+  if (id === 'sandy') {
+    c.fillStyle = 'rgba(150,100,40,0.55)';
+    for (const [x, y] of [[-0.6, 0.6], [0.55, 0.7], [-0.3, -0.45], [0.7, -0.1]]) { c.beginPath(); c.arc(r * x, r * y, r * 0.05, 0, TAU); c.fill(); }
   }
   if (id === 'penguin') {
     c.save(); c.globalAlpha = 0.97;
@@ -341,15 +343,15 @@ function drawCritter(c, ch, r) {
     c.restore();
   }
   // ---- face
-  const fy = id === 'planny' ? r * 0.22 : id === 'swirly' ? r * 0.3 : id === 'eggies' ? r * 0.3 : 0;
-  const ex = id === 'penguin' ? r * 0.3 : id === 'eggies' ? r * 0.24 : r * 0.34;
+  const fy = id === 'planny' ? r * 0.22 : id === 'sandy' ? r * 0.1 : 0;
+  const ex = id === 'penguin' ? r * 0.3 : r * 0.34;
   c.fillStyle = 'rgba(255,120,150,0.45)';
-  if (id !== 'penguin') { const bx = id === 'eggies' ? r * 0.42 : r * 0.6; c.beginPath(); c.ellipse(-bx, fy + r * 0.2, r * 0.13, r * 0.08, 0, 0, TAU); c.ellipse(bx, fy + r * 0.2, r * 0.13, r * 0.08, 0, 0, TAU); c.fill(); }
+  if (id !== 'penguin') { const bx = r * 0.6; c.beginPath(); c.ellipse(-bx, fy + r * 0.2, r * 0.13, r * 0.08, 0, 0, TAU); c.ellipse(bx, fy + r * 0.2, r * 0.13, r * 0.08, 0, 0, TAU); c.fill(); }
   c.lineCap = 'round';
   {
     for (const s of [-1, 1]) {
-      if (id === 'planny' || id === 'growler') {
-        c.fillStyle = id === 'growler' ? '#ff4a2b' : '#3b7bff'; c.beginPath(); c.ellipse(s * ex, fy - r * 0.05, r * 0.15, r * 0.18, 0, 0, TAU); c.fill();
+      if (id === 'planny' || id === 'growler' || id === 'ironwing' || id === 'lilac') {
+        c.fillStyle = { growler: '#ff4a2b', ironwing: '#ff3b3b', lilac: '#a23fd0' }[id] || '#3b7bff'; c.beginPath(); c.ellipse(s * ex, fy - r * 0.05, r * 0.15, r * 0.18, 0, 0, TAU); c.fill();
         c.strokeStyle = INK; c.lineWidth = r * 0.05; c.stroke();
         c.fillStyle = INK; c.beginPath(); c.ellipse(s * ex, fy - r * 0.03, r * 0.07, r * 0.09, 0, 0, TAU); c.fill();
       } else {
@@ -372,6 +374,11 @@ function drawCritter(c, ch, r) {
     c.beginPath(); c.arc(0, fy + r * 0.22, r * 0.2, 0.1 * Math.PI, 0.9 * Math.PI); c.stroke();
     c.fillStyle = '#ffffff'; c.lineWidth = r * 0.035;
     for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * r * 0.17, fy + r * 0.27); c.lineTo(s * r * 0.08, fy + r * 0.3); c.lineTo(s * r * 0.13, fy + r * 0.44); c.closePath(); c.fill(); c.stroke(); }
+  } else if (id === 'ironwing') {
+    c.beginPath(); c.moveTo(-r * 0.2, r * 0.12); c.lineTo(r * 0.2, r * 0.12); c.lineTo(0, r * 0.46); c.closePath();
+    c.fillStyle = '#5a6584'; c.fill(); c.lineWidth = r * 0.05; c.stroke();
+  } else if (id === 'sandy') {
+    c.beginPath(); c.ellipse(0, fy + r * 0.28, r * 0.14, r * 0.12, 0, 0, TAU); c.fillStyle = '#5a3a1a'; c.fill(); c.lineWidth = r * 0.05; c.stroke();
   } else if (id === 'penguin' || id === 'chirp') {
     c.beginPath(); c.moveTo(-r * 0.14, r * 0.16); c.lineTo(r * 0.14, r * 0.16); c.lineTo(0, r * 0.34); c.closePath();
     c.fillStyle = '#ff9d2b'; c.fill(); c.lineWidth = r * 0.05; c.stroke();
