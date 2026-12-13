@@ -44,7 +44,7 @@ Every critter has the same top speed. Each one has its own special trick.
 | Zigzag | Throws 3 at once |
 | Penguin | Slides fast on water |
 | Wiggles | Gets 2 throws per box |
-| Chomper | Zooms through water |
+| Midnight | Dodges half the hits |
 | Growler | Makes racers extra dizzy |
 | Lilac | Mind power grabs boxes from far away |
 | Ironwing | Glides on big wings |
