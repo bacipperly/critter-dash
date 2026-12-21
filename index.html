@@ -474,9 +474,11 @@ const paperPat = ctx.createPattern(paperCv, 'repeat');
 
 // ----------------------------------------------------------------- sound
 const Snd = (() => {
-  let ac = null, out = null, muted = false, nbuf = null;
+  let ac = null, out = null, muted = false, nbuf = null, lastUse = 0;
+  const wake = () => { lastUse = performance.now(); if (ac && ac.state === 'suspended') ac.resume(); };
   function init() {
-    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    if (ac) { if (!muted) wake(); return; }
+    lastUse = performance.now();
     const A = window.AudioContext || window.webkitAudioContext;
     if (!A) return;
     ac = new A();
@@ -486,7 +488,7 @@ const Snd = (() => {
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0);
   }
-  const ok = () => ac && !muted && ac.state !== 'closed';
+  const ok = () => { if (!ac || muted || ac.state === 'closed') return false; wake(); return true; };
   function tone(f, when, dur, type = 'sine', vol = 0.2, f2) {
     if (!ok()) return;
     const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
@@ -504,6 +506,8 @@ const Snd = (() => {
   }
   return {
     init,
+    // Let the audio hardware sleep when nothing has played for a while (saves battery).
+    nap(busy) { if (ac && ac.state === 'running' && !busy && (muted || document.hidden || performance.now() - lastUse > 8000)) ac.suspend(); },
     setMuted(m) { muted = m; if (out) out.gain.value = m ? 0 : 0.7; },
     click() { tone(720, 0, 0.07, 'triangle', 0.14); },
     jump() { tone(330, 0, 0.18, 'square', 0.06, 760); },
@@ -1726,9 +1730,19 @@ window.addEventListener('orientationchange', () => setTimeout(resize, 200));
 resize();
 
 const portraitNow = () => touchDev && window.innerHeight > window.innerWidth * 1.05;
-let lastT = 0;
+let lastT = 0, drawCount = 0;
+// Battery saver: newer iPads refresh 120 times a second. Races only need 60,
+// menus 30, and the "turn sideways" screen almost nothing.
+function targetFps(portrait) {
+  if (portrait) return 5;
+  if (unlockAnim || (screen === 'race' && race && !race.paused)) return 60;
+  return 30;
+}
 function frame(ts) {
+  requestAnimationFrame(frame);
   const now = ts / 1000;
+  const portraitCheck = portraitNow();
+  if (lastT && now - lastT < 1 / targetFps(portraitCheck) - 0.004) return;
   const dt = Math.min(1 / 30, Math.max(0, now - (lastT || now)));
   lastT = now; T += dt;
   const portrait = portraitNow();
@@ -1740,8 +1754,7 @@ function frame(ts) {
     if (toast) { toast.t -= dt; if (toast.t <= 0) toast = null; }
     if (screen === 'results' && lastResult && lastResult.place === 1 && gR() < dt * 3) spawn(fx, rand(100, 1180), -20, 6, CONFETTI, { kind: 'conf', min: 20, max: 120, smin: 10, smax: 16, life: 3, g: 160 });
   }
-  draw(portrait);
-  requestAnimationFrame(frame);
+  draw(portrait); drawCount++;
 }
 function draw(portrait) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1772,6 +1785,8 @@ function draw(portrait) {
   }
 }
 requestAnimationFrame(frame);
+setInterval(() => Snd.nap(screen === 'race' && race && !race.paused), 3000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) Snd.nap(false); });
 
 // =====================================================================
 //  INPUT
@@ -1870,7 +1885,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('visibilitychange', () => { if (document.hidden && race && screen === 'race' && !race.paused && race.count <= 0 && !race.player.finished) { race.paused = true; focusId = 'resume'; } });
 
 // handy for testing from the console
-window.__critter = { save, get race() { return race; }, get screen() { return screen; }, startRace, go, persist,
+window.__critter = { save, get race() { return race; }, get screen() { return screen; }, startRace, go, persist, draw, get drawCount() { return drawCount; },
   set bot(f) { botFn = f; },
   step(sec) { for (let t = 0; t < sec && screen === 'race' && race; t += 1 / 60) { T += 1 / 60; updateRace(1 / 60); } } };
 })();
